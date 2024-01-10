@@ -1,0 +1,1 @@
+# En esta interfaz estará la tabla de puntaje de los jugadores
