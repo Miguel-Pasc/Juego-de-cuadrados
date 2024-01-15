@@ -21,18 +21,18 @@ class Menu():
 # Función que mostrará el texto correspondiente
     def showText(self):
         # Enviamos los datos que queremos que tenga el mensaje que se va a mostrar, 
-        # le tenemos que pasar (el tamaño de texto, el texto, la posicion en x, y en y)
-        self.config.configText(28, "BIENVENIDO", self.screen.get_width() // 2, 50, self.screen)                    
-        self.config.configText(20, "AL JUEGO DE LOS RECTÁNGULOS", self.screen.get_width() // 2, 100, self.screen)        
-        self.config.configText(10, "Creado por Miguel Ángel Pascual Martínez", self.screen.get_width() // 2, 150, self.screen)
-        self.config.configText(15, "Nombre:", self.screen.get_width() // 2, 220, self.screen)
+        # le tenemos que pasar (el tamaño de texto, el texto, la posicion en x, y en y, la superficie, color de texto y color de fondo)
+        self.config.configText(28, "BIENVENIDO", self.screen.get_width() // 2, 50, self.screen, (0, 0, 0))                    
+        self.config.configText(20, "AL JUEGO DE LOS RECTÁNGULOS", self.screen.get_width() // 2, 100, self.screen, (0, 0, 0))        
+        self.config.configText(10, "Creado por Miguel Ángel Pascual Martínez", self.screen.get_width() // 2, 150, self.screen, (0, 0, 0))
+        self.config.configText(15, "Nombre:", self.screen.get_width() // 2, 220, self.screen, (0, 0, 0))
 
 # La función dibujará los botones necesarios    
     def drawButtons(self):
-        # Aqui estamos pasando los datos que contendrá cada boton
-        self.config.configButtons("JUGAR", 210, 420, self.screen, (100, 100, 100))
-        self.config.configButtons("PUNTAJES", 50, 420, self.screen, (100, 100, 100))
-        self.config.configButtons("SALIR", 370, 420, self.screen, (100, 100, 100))
+        # Aqui estamos pasando los datos que contendrá cada boton (frase, posicion en y, y en y, la superficie, el color de texto, el color de fondo)
+        self.config.configButtons("JUGAR", 210, 420, self.screen, (0, 200, 200), (100, 100, 100))
+        self.config.configButtons("PUNTAJES", 50, 420, self.screen, (0, 200, 200), (100, 100, 100))
+        self.config.configButtons("SALIR", 370, 420, self.screen, (0, 200, 200), (100, 100, 100))
 
 # Función que nos permite ejecutar la interfaz del menú
     def showMenu(self):

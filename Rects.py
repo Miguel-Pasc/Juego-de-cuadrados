@@ -30,6 +30,9 @@ class Rects():
         self._position[0] = x
         self._position[1] = y
     
+    def setColor(self, color):
+        self._color = color
+
     def getPositionX(self) -> int:
         return self._position[0]
 
@@ -40,5 +43,5 @@ class Rects():
         return self._dimension[0]
 
     def getDimensionY(self) -> int:
-        return self._dimension[1]
+        return self._dimension[1]    
 
