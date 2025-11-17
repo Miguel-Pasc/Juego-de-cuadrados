@@ -90,19 +90,20 @@ class Game():
                 # En caso de que se presione una de las teclas de dirección se hará una acción
                 elif event.type == pygame.KEYDOWN:
                     if event.key == pygame.K_UP:
-                        self.player.setSpeed(0, -200)
+                        self.player.setSpeedY(-200)
                     elif event.key == pygame.K_DOWN:
-                        self.player.setSpeed(0, 200)
-                    elif event.key == pygame.K_LEFT:
-                        self.player.setSpeed(-200, 0)
+                        self.player.setSpeedY(200)
+
+                    if event.key == pygame.K_LEFT:
+                        self.player.setSpeedX(-200)
                     elif event.key == pygame.K_RIGHT:
-                        self.player.setSpeed(200, 0)
+                        self.player.setSpeedX(200)
                 # Ahora bien, si se suelta una de las teclas de dirección el objeto en movimiento se detendrá
                 elif event.type == pygame.KEYUP:
                     if event.key == pygame.K_UP or event.key == pygame.K_DOWN:
-                        self.player.setSpeed(0, 0)
+                        self.player.setSpeedY(0)
                     elif event.key == pygame.K_LEFT or event.key == pygame.K_RIGHT:
-                        self.player.setSpeed(0, 0)            
+                        self.player.setSpeedX(0)            
 
         # Los colores de relleno se actualizarán
             if self.time_for_close != 0:

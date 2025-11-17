@@ -29,10 +29,17 @@ class Menu():
 
 # La función dibujará los botones necesarios    
     def drawButtons(self):
-        # Aqui estamos pasando los datos que contendrá cada boton (frase, posicion en y, y en y, la superficie, el color de texto, el color de fondo)
+        # Aqui estamos pasando los datos que contendrá cada boton (frase, posicion en x, y en y, la superficie, el color de texto, el color de fondo)
         self.config.configButtons("JUGAR", 210, 420, self.screen, (0, 200, 200), (100, 100, 100))
         self.config.configButtons("PUNTAJES", 50, 420, self.screen, (0, 200, 200), (100, 100, 100))
         self.config.configButtons("SALIR", 370, 420, self.screen, (0, 200, 200), (100, 100, 100))
+
+# Función que determina si se presiona un botón
+    def pressButton(self, position, dimension, x_y):
+        if position <= pygame.mouse.get_pos()[x_y] <= position + dimension:
+            return True
+        else: 
+            return False
 
 # Función que nos permite ejecutar la interfaz del menú
     def showMenu(self):
@@ -43,6 +50,17 @@ class Menu():
                 if  event.type == pygame.QUIT:
                     pygame.quit()
                     sys.exit()
+                elif event.type == pygame.MOUSEBUTTONDOWN:
+                    print(pygame.mouse.get_pos())
+                    # Evaluar si se presionó el botón puntaje
+                    if self.pressButton(50, 80, 0) and self.pressButton(420, 30, 1):
+                        continue
+                    # Evaluar si se presionó el botón jugar
+                    elif self.pressButton(210, 80, 0) and self.pressButton(420, 30, 1):
+                        return 2
+                    # Evaluar si se presionó el botón salir
+                    elif self.pressButton(370, 80, 0) and self.pressButton(420, 30, 1):
+                        return 3
 
             # Colorear la superficie
             self.screen.fill((200, 240, 39))
@@ -57,6 +75,3 @@ class Menu():
 
             # Controla los fotogramas por segundo que se van a mostrar
             self.clock.tick(60)
-
-menu = Menu()
-menu.showMenu()

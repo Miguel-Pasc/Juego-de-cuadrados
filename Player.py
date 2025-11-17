@@ -34,3 +34,9 @@ class Player(Rects):
         # Por si no se ha producido una colisión, entonces, se va a retornar False
         else:
             return False
+
+    def setSpeedX(self, speed):
+        self._speed[0] = speed
+
+    def setSpeedY(self, speed):
+        self._speed[1] = speed
